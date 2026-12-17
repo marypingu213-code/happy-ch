@@ -11,6 +11,9 @@
         .tab-btn.active { background-color: white; color: #d97706; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); }
         .tab-btn { background-color: transparent; color: #78350f; }
         .tab-btn:hover:not(.active) { background-color: #fde68a; }
+        /* 課程按鈕等寬，上下兩排對齊 */
+        #lesson-panel button { min-width: 5.5rem; text-align: center; }
+        #lesson-panel button[id^="btn-lesson"] { min-width: 5.25rem; }
 
         /* 連連看專用樣式 */
         .match-item { transition: all 0.2s; cursor: pointer; }
@@ -119,26 +122,31 @@
             </div>
 
             <!-- 第二排：課程與練習類別 -->
-            <!-- 課程切換按鈕 -->
-            <div class="bg-amber-500/40 p-1.5 rounded-2xl flex flex-wrap gap-1 border border-amber-600/30 w-full">
-                <button onclick="changeLesson('lesson1')" id="btn-lesson1" class="px-3 py-1.5 rounded-xl font-black text-sm transition">第一課</button>
-                <button onclick="changeLesson('lesson2')" id="btn-lesson2" class="px-3 py-1.5 rounded-xl font-black text-sm transition">第二課</button>
-                <button onclick="changeLesson('lesson3')" id="btn-lesson3" class="px-3 py-1.5 rounded-xl font-black text-sm transition">第三課</button>
-                <button onclick="changeLesson('lesson4')" id="btn-lesson4" class="px-3 py-1.5 rounded-xl font-black text-sm transition">第四課</button>
-                <button onclick="changeLesson('lesson5')" id="btn-lesson5" class="px-3 py-1.5 rounded-xl font-black text-sm transition">第五課</button>
-                <button onclick="changeLesson('lesson6')" id="btn-lesson6" class="px-3 py-1.5 rounded-xl font-black text-sm transition">第六課</button>
-                <button onclick="changeLesson('lesson7')" id="btn-lesson7" class="px-3 py-1.5 rounded-xl font-black text-sm transition">第七課</button>
-                <button onclick="changeLesson('lesson8')" id="btn-lesson8" class="px-3 py-1.5 rounded-xl font-black text-sm transition">第八課</button>
-                <button onclick="changeLesson('lesson9')" id="btn-lesson9" class="px-3 py-1.5 rounded-xl font-black text-sm transition">第九課</button>
-                <button onclick="changeLesson('lesson10')" id="btn-lesson10" class="px-3 py-1.5 rounded-xl font-black text-sm transition">第十課</button>
-                <button onclick="changeLesson('lesson11')" id="btn-lesson11" class="px-3 py-1.5 rounded-xl font-black text-sm transition">第十一課</button>
-                <button onclick="changeLesson('lesson12')" id="btn-lesson12" class="px-3 py-1.5 rounded-xl font-black text-sm transition">第十二課</button>
-                <span class="self-stretch my-1 mx-1 border-l-2 border-amber-600/40" aria-hidden="true"></span>
-                <button onclick="changeLesson('phrases')" id="btn-phrases" class="px-3 py-1.5 rounded-xl font-black text-sm text-teal-900 bg-amber-200 hover:bg-amber-100 transition border-2 border-teal-300">📝 短語練習1</button>
-                <button onclick="changeLesson('phrases2')" id="btn-phrases2" class="px-3 py-1.5 rounded-xl font-black text-sm text-teal-900 bg-amber-200 hover:bg-amber-100 transition border-2 border-teal-300">📝 短語練習2</button>
-                <button onclick="changeLesson('sentences')" id="btn-sentences" class="px-3 py-1.5 rounded-xl font-black text-sm text-indigo-900 bg-amber-200 hover:bg-amber-100 transition border-2 border-indigo-300">💬 句型練習1</button>
-                <button onclick="changeLesson('sentences2')" id="btn-sentences2" class="px-3 py-1.5 rounded-xl font-black text-sm text-indigo-900 bg-amber-200 hover:bg-amber-100 transition border-2 border-indigo-300">💬 句型練習2</button>
-                <button onclick="changeLesson('idioms')" id="btn-idioms" class="px-3 py-1.5 rounded-xl font-black text-sm text-purple-900 bg-amber-200 hover:bg-amber-100 transition border-2 border-purple-300">✨ 四字成語</button>
+            <!-- 課程切換按鈕：第一排 第一～六課＋練習1＋四字成語，第二排 第七～十二課＋練習2 -->
+            <div id="lesson-panel" class="bg-amber-500/40 p-1.5 rounded-2xl flex flex-col gap-1 border border-amber-600/30 w-full">
+                <div class="flex flex-wrap items-center gap-1">
+                    <button onclick="changeLesson('lesson1')" id="btn-lesson1" class="px-3 py-1.5 rounded-xl font-black text-sm transition">第一課</button>
+                    <button onclick="changeLesson('lesson2')" id="btn-lesson2" class="px-3 py-1.5 rounded-xl font-black text-sm transition">第二課</button>
+                    <button onclick="changeLesson('lesson3')" id="btn-lesson3" class="px-3 py-1.5 rounded-xl font-black text-sm transition">第三課</button>
+                    <button onclick="changeLesson('lesson4')" id="btn-lesson4" class="px-3 py-1.5 rounded-xl font-black text-sm transition">第四課</button>
+                    <button onclick="changeLesson('lesson5')" id="btn-lesson5" class="px-3 py-1.5 rounded-xl font-black text-sm transition">第五課</button>
+                    <button onclick="changeLesson('lesson6')" id="btn-lesson6" class="px-3 py-1.5 rounded-xl font-black text-sm transition">第六課</button>
+                    <span class="self-stretch my-1 mx-1 border-l-2 border-amber-600/40" aria-hidden="true"></span>
+                    <button onclick="changeLesson('phrases')" id="btn-phrases" class="px-3 py-1.5 rounded-xl font-black text-sm text-teal-900 bg-amber-200 hover:bg-amber-100 transition border-2 border-teal-300">📝 短語練習1</button>
+                    <button onclick="changeLesson('sentences')" id="btn-sentences" class="px-3 py-1.5 rounded-xl font-black text-sm text-indigo-900 bg-amber-200 hover:bg-amber-100 transition border-2 border-indigo-300">💬 句型練習1</button>
+                    <button onclick="changeLesson('idioms')" id="btn-idioms" class="px-3 py-1.5 rounded-xl font-black text-sm text-purple-900 bg-amber-200 hover:bg-amber-100 transition border-2 border-purple-300">✨ 四字成語</button>
+                </div>
+                <div class="flex flex-wrap items-center gap-1">
+                    <button onclick="changeLesson('lesson7')" id="btn-lesson7" class="px-3 py-1.5 rounded-xl font-black text-sm transition">第七課</button>
+                    <button onclick="changeLesson('lesson8')" id="btn-lesson8" class="px-3 py-1.5 rounded-xl font-black text-sm transition">第八課</button>
+                    <button onclick="changeLesson('lesson9')" id="btn-lesson9" class="px-3 py-1.5 rounded-xl font-black text-sm transition">第九課</button>
+                    <button onclick="changeLesson('lesson10')" id="btn-lesson10" class="px-3 py-1.5 rounded-xl font-black text-sm transition">第十課</button>
+                    <button onclick="changeLesson('lesson11')" id="btn-lesson11" class="px-3 py-1.5 rounded-xl font-black text-sm transition">第十一課</button>
+                    <button onclick="changeLesson('lesson12')" id="btn-lesson12" class="px-3 py-1.5 rounded-xl font-black text-sm transition">第十二課</button>
+                    <span class="self-stretch my-1 mx-1 border-l-2 border-amber-600/40" aria-hidden="true"></span>
+                    <button onclick="changeLesson('phrases2')" id="btn-phrases2" class="px-3 py-1.5 rounded-xl font-black text-sm text-teal-900 bg-amber-200 hover:bg-amber-100 transition border-2 border-teal-300">📝 短語練習2</button>
+                    <button onclick="changeLesson('sentences2')" id="btn-sentences2" class="px-3 py-1.5 rounded-xl font-black text-sm text-indigo-900 bg-amber-200 hover:bg-amber-100 transition border-2 border-indigo-300">💬 句型練習2</button>
+                </div>
             </div>
         </div>
 
