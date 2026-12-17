@@ -134,8 +134,10 @@
                 <button onclick="changeLesson('lesson11')" id="btn-lesson11" class="px-3 py-1.5 rounded-xl font-black text-sm transition">第十一課</button>
                 <button onclick="changeLesson('lesson12')" id="btn-lesson12" class="px-3 py-1.5 rounded-xl font-black text-sm transition">第十二課</button>
                 <span class="self-stretch my-1 mx-1 border-l-2 border-amber-600/40" aria-hidden="true"></span>
-                <button onclick="changeLesson('phrases')" id="btn-phrases" class="px-3 py-1.5 rounded-xl font-black text-sm text-teal-900 bg-amber-200 hover:bg-amber-100 transition border-2 border-teal-300">📝 短語練習</button>
-                <button onclick="changeLesson('sentences')" id="btn-sentences" class="px-3 py-1.5 rounded-xl font-black text-sm text-indigo-900 bg-amber-200 hover:bg-amber-100 transition border-2 border-indigo-300">💬 句型練習</button>
+                <button onclick="changeLesson('phrases')" id="btn-phrases" class="px-3 py-1.5 rounded-xl font-black text-sm text-teal-900 bg-amber-200 hover:bg-amber-100 transition border-2 border-teal-300">📝 短語練習1</button>
+                <button onclick="changeLesson('phrases2')" id="btn-phrases2" class="px-3 py-1.5 rounded-xl font-black text-sm text-teal-900 bg-amber-200 hover:bg-amber-100 transition border-2 border-teal-300">📝 短語練習2</button>
+                <button onclick="changeLesson('sentences')" id="btn-sentences" class="px-3 py-1.5 rounded-xl font-black text-sm text-indigo-900 bg-amber-200 hover:bg-amber-100 transition border-2 border-indigo-300">💬 句型練習1</button>
+                <button onclick="changeLesson('sentences2')" id="btn-sentences2" class="px-3 py-1.5 rounded-xl font-black text-sm text-indigo-900 bg-amber-200 hover:bg-amber-100 transition border-2 border-indigo-300">💬 句型練習2</button>
                 <button onclick="changeLesson('idioms')" id="btn-idioms" class="px-3 py-1.5 rounded-xl font-black text-sm text-purple-900 bg-amber-200 hover:bg-amber-100 transition border-2 border-purple-300">✨ 四字成語</button>
             </div>
         </div>
@@ -180,6 +182,24 @@
                     🧩 關聯詞填空
                 </button>
                 <button onclick="switchTab('swrite')" id="tab-swrite" class="tab-btn px-5 py-2.5 rounded-t-2xl font-black text-base flex items-center gap-2 transition hidden">
+                    ✏️ 句型造句
+                </button>
+                <button onclick="switchTab('phrase2')" id="tab-phrase2" class="tab-btn px-5 py-2.5 rounded-t-2xl font-black text-base flex items-center gap-2 transition hidden">
+                    🔍 找出不一樣
+                </button>
+                <button onclick="switchTab('order2')" id="tab-order2" class="tab-btn px-5 py-2.5 rounded-t-2xl font-black text-base flex items-center gap-2 transition hidden">
+                    🧱 短語排排看
+                </button>
+                <button onclick="switchTab('imitate2')" id="tab-imitate2" class="tab-btn px-5 py-2.5 rounded-t-2xl font-black text-base flex items-center gap-2 transition hidden">
+                    ✏️ 照樣仿寫
+                </button>
+                <button onclick="switchTab('sfind2')" id="tab-sfind2" class="tab-btn px-5 py-2.5 rounded-t-2xl font-black text-base flex items-center gap-2 transition hidden">
+                    🔍 找出不一樣
+                </button>
+                <button onclick="switchTab('sfill2')" id="tab-sfill2" class="tab-btn px-5 py-2.5 rounded-t-2xl font-black text-base flex items-center gap-2 transition hidden">
+                    🧩 關聯詞填空
+                </button>
+                <button onclick="switchTab('swrite2')" id="tab-swrite2" class="tab-btn px-5 py-2.5 rounded-t-2xl font-black text-base flex items-center gap-2 transition hidden">
                     ✏️ 句型造句
                 </button>
                 <button onclick="switchTab('story')" id="tab-story" class="tab-btn px-5 py-2.5 rounded-t-2xl font-black text-base flex items-center gap-2 transition hidden">
@@ -320,39 +340,8 @@
         <!-- 短語練習：找出不一樣（內容由 JS 產生） -->
         <div id="view-phrase" class="fade-in hidden"></div>
 
-        <!-- 短語排排看區塊 -->
-        <div id="view-order" class="fade-in hidden">
-            <div class="bg-white p-6 md:p-8 rounded-3xl shadow-lg border-2 border-teal-200 max-w-4xl mx-auto">
-                <div class="flex justify-between items-center mb-6 border-b border-teal-100 pb-4">
-                    <span id="order-progress" class="bg-teal-100 text-teal-800 font-black px-4 py-1.5 rounded-full text-sm">第 1 / 12 題</span>
-                    <span id="order-score" class="font-black text-teal-600 text-lg">得分：0</span>
-                </div>
-                <div id="order-card">
-                    <p class="text-teal-700 font-bold mb-3">看看例句是怎麼排的，再把下面的小卡片，照<span class="text-rose-600 font-black">一樣的順序</span>排好！</p>
-                    <div class="bg-teal-50 border-2 border-teal-300 rounded-2xl p-5 mb-6">
-                        <div class="flex justify-between items-center mb-3">
-                            <span class="text-xs font-black text-teal-800 bg-teal-200 px-2 py-0.5 rounded-md">例句</span>
-                            <button onclick="speakOrderExample()" class="bg-white hover:bg-teal-100 text-teal-800 font-bold px-3 py-1.5 rounded-xl text-sm border border-teal-200 transition">🔊 聽例句</button>
-                        </div>
-                        <div id="order-model" class="flex flex-wrap items-start gap-2"></div>
-                    </div>
-                    <p class="text-sm font-black text-gray-500 mb-2">我的答案（點一下已放好的卡片可以拿回來）：</p>
-                    <div id="order-slots" class="flex flex-wrap items-start gap-2 mb-6 min-h-[80px] p-4 bg-slate-50 rounded-2xl border border-slate-200"></div>
-                    <p class="text-sm font-black text-gray-500 mb-2">小卡片（照順序點選）：</p>
-                    <div id="order-bank" class="flex flex-wrap gap-3 min-h-[60px] p-4 bg-amber-50 rounded-2xl border border-amber-200"></div>
-                    <div id="order-feedback" class="mt-6 p-4 rounded-2xl font-bold text-center text-lg hidden"></div>
-                    <div class="text-center mt-6">
-                        <button id="order-next-btn" onclick="nextOrderQuestion()" class="hidden px-8 py-3 bg-teal-600 text-white font-black text-lg rounded-2xl hover:bg-teal-700 transition shadow-md">下一題 👉</button>
-                    </div>
-                </div>
-                <div id="order-result" class="hidden text-center py-8">
-                    <span class="text-6xl mb-4 block">🧱</span>
-                    <h3 class="text-3xl font-black text-teal-950 mb-2">短語排排看完成！</h3>
-                    <p id="order-final-score" class="text-xl font-bold text-teal-800 mb-6"></p>
-                    <button onclick="initOrderGame()" class="px-8 py-3 bg-teal-600 text-white font-black text-lg rounded-2xl hover:bg-teal-700 transition shadow-md">再玩一次</button>
-                </div>
-            </div>
-        </div>
+        <!-- 短語練習：排排看（內容由 JS 產生） -->
+        <div id="view-order" class="fade-in hidden"></div>
 
         <!-- 短語練習：照樣仿寫（內容由 JS 產生） -->
         <div id="view-imitate" class="fade-in hidden"></div>
@@ -361,35 +350,16 @@
         <div id="view-sfind" class="fade-in hidden"></div>
         <div id="view-swrite" class="fade-in hidden"></div>
 
-        <!-- 句型練習：關聯詞填空 -->
-        <div id="view-sfill" class="fade-in hidden">
-            <div class="bg-white p-6 md:p-8 rounded-3xl shadow-lg border-2 border-teal-200 max-w-3xl mx-auto">
-                <div class="flex justify-between items-center mb-6 border-b border-teal-100 pb-4">
-                    <span id="sfill-progress" class="bg-teal-100 text-teal-800 font-black px-4 py-1.5 rounded-full text-sm">第 1 / 11 題</span>
-                    <span id="sfill-score" class="font-black text-teal-600 text-lg">得分：0</span>
-                </div>
-                <div id="sfill-card">
-                    <p class="text-teal-700 font-bold mb-3">句子裡少了一個關聯詞，請選出放進空格裡最合適的語詞！</p>
-                    <div class="bg-teal-50 border-2 border-teal-300 rounded-2xl p-5 mb-6">
-                        <div class="flex justify-end mb-2">
-                            <button onclick="speakSentenceFill()" class="bg-white hover:bg-teal-100 text-teal-800 font-bold px-3 py-1.5 rounded-xl text-sm border border-teal-200 transition">🔊 聽句子</button>
-                        </div>
-                        <h3 id="sfill-sentence" class="text-2xl md:text-3xl font-black text-gray-800 leading-relaxed"></h3>
-                    </div>
-                    <div id="sfill-options" class="grid grid-cols-2 md:grid-cols-4 gap-4"></div>
-                    <div id="sfill-feedback" class="mt-6 p-4 rounded-2xl font-bold text-center text-lg hidden"></div>
-                    <div class="text-center mt-6">
-                        <button id="sfill-next-btn" onclick="nextSentenceFill()" class="hidden px-8 py-3 bg-teal-600 text-white font-black text-lg rounded-2xl hover:bg-teal-700 transition shadow-md">下一題 👉</button>
-                    </div>
-                </div>
-                <div id="sfill-result" class="hidden text-center py-8">
-                    <span class="text-6xl mb-4 block">🧩</span>
-                    <h3 class="text-3xl font-black text-teal-950 mb-2">關聯詞填空完成！</h3>
-                    <p id="sfill-final-score" class="text-xl font-bold text-teal-800 mb-6"></p>
-                    <button onclick="initSentenceFill()" class="px-8 py-3 bg-teal-600 text-white font-black text-lg rounded-2xl hover:bg-teal-700 transition shadow-md">再玩一次</button>
-                </div>
-            </div>
-        </div>
+        <!-- 句型練習：關聯詞填空（內容由 JS 產生） -->
+        <div id="view-sfill" class="fade-in hidden"></div>
+
+        <!-- 短語練習2、句型練習2（內容由 JS 產生） -->
+        <div id="view-phrase2" class="fade-in hidden"></div>
+        <div id="view-order2" class="fade-in hidden"></div>
+        <div id="view-imitate2" class="fade-in hidden"></div>
+        <div id="view-sfind2" class="fade-in hidden"></div>
+        <div id="view-sfill2" class="fade-in hidden"></div>
+        <div id="view-swrite2" class="fade-in hidden"></div>
 
         <!-- 故事拼圖區塊 (圖畫故事到純文字閱讀的過渡) -->
         <div id="view-puzzle" class="fade-in hidden">
@@ -1176,7 +1146,7 @@
         };
 
         lessonsData.phrases = {
-            title: "短語練習",
+            title: "短語練習1",
             questions: [
                 { example: "窗前那棵魁梧的樹", same: ["桌上那本厚重的書", "牆角那隻可愛的貓", "操場那個奔跑的身影"], answer: "弟弟高高興興的回家",
                   sameRule: "「在哪裡」＋「那＋一個/一隻」＋「怎麼樣的」＋「東西」", diffRule: "「弟弟高高興興的回家」是在說「誰做了什麼事」。" },
@@ -1238,7 +1208,7 @@
         ];
 
         lessonsData.sentences = {
-            title: "句型練習",
+            title: "句型練習1",
             // 找出不一樣：words 為句型關聯詞（答對後標示），diffWords/diffPattern 為不一樣那句用的句型
             find: [
                 { pattern: "即使……還是……", words: ["即使", "還是"], same: ["即使明天下大雨，我們的足球比賽還是會照常舉行。", "即使這道數學題很難，他還是堅持自己動腦想出來。", "即使遇到了很多挫折，小明還是不放棄繪畫的夢想。"], answer: "哥哥一邊用耳機聽著英文，一邊在筆記本上寫字。", diffWords: ["一邊"], diffPattern: "一邊……一邊……" },
@@ -1280,6 +1250,140 @@
                 [{ role: "做什麼事", bank: ["多閱讀", "多運動", "節約用水", "早睡早起"] }, "不僅", { role: "第一個好處", bank: ["能增長見聞", "能讓身體健康", "能省下水費", "讓精神很好"] }, "，更", { role: "更大的好處", bank: ["能讓我們寫好作文", "能交到好朋友", "能保護地球", "能讓上課更專心"] }, "。"],
                 [{ role: "在哪裡", bank: ["下課時的操場上", "公園裡", "圖書館裡", "花園裡的花"] }, "，有的", { role: "在做什麼", bank: ["同學在打球", "小朋友在溜滑梯", "人在看書", "紅得像火"] }, "，有的", { role: "在做什麼", bank: ["同學在跳繩", "小朋友在盪鞦韆", "人在寫功課", "白得像雪"] }, "。"],
                 ["如果", { role: "做到什麼", bank: ["我們早一點出門", "每天多讀一點書", "大家都撿垃圾", "我把功課寫完"] }, "，就可以", { role: "得到什麼好處", bank: ["不會遲到", "考到好成績", "讓社區更乾淨", "出去玩"] }, "。"]
+            ]
+        };
+
+        lessonsData.phrases2 = {
+            title: "短語練習2",
+            questions: [
+                    {"example": "讓生活變得多采多姿", "same": ["讓教室變得熱鬧無比", "讓心情變得輕鬆愉快", "讓房間變得整齊乾淨"], "answer": "一臉開心的打開禮物", "sameRule": "讓＋名詞＋變得＋四字形容詞", "diffRule": "「一臉開心的打開禮物」是「一臉＋形容詞＋的＋動詞＋名詞」的寫法。"},
+                    {"example": "想要達成目標就得做出抉擇", "same": ["想要獲得健康就得規律運動", "想要考好成績就得認真複習", "想要準時到校就得早點起床"], "answer": "亮晶晶的寶石", "sameRule": "想要＋動詞短語＋就得＋動詞短語", "diffRule": "「亮晶晶的寶石」是「疊字形容詞＋的＋名詞」的寫法。"},
+                    {"example": "由黑夜引發的恐懼", "same": ["由大雨引發的淹水", "由玩笑引發的誤會", "由努力引發的成功"], "answer": "教人讚不絕口", "sameRule": "由＋名詞＋動詞＋的＋名詞", "diffRule": "「教人讚不絕口」是「教人＋四字成語／感受」的寫法。"},
+                    {"example": "絨毛般既細又軟的東西", "same": ["絲線般既長又細的頭髮", "糖果般既香又甜的味道", "棉被般既輕又暖的外套"], "answer": "想要考好成績就得認真複習", "sameRule": "名詞＋般＋既＋形容詞＋又＋形容詞＋的＋名詞", "diffRule": "「想要考好成績就得認真複習」是「想要＋動詞短語＋就得＋動詞短語」的寫法。"},
+                    {"example": "拖著疼痛的腳走出洞穴", "same": ["提著沉重的袋子走出超市", "拿著彩色的氣球走出遊樂園", "背著厚重的書包走出校門"], "answer": "滿滿的快樂和幸福", "sameRule": "動詞＋著＋形容詞＋的＋名詞＋動詞＋出＋地點", "diffRule": "「滿滿的快樂和幸福」是「形容詞＋的＋名詞＋和＋名詞」的寫法。"},
+                    {"example": "江面映照的波光如白日般明亮", "same": ["天空綻放的煙火如花朵般美麗", "爸爸煮好的濃湯如暖陽般溫暖", "操場傳來的笑聲如音樂般動聽"], "answer": "讓房間變得整齊乾淨", "sameRule": "名詞＋動詞＋的＋名詞＋如＋名詞＋般＋形容詞", "diffRule": "「讓房間變得整齊乾淨」是「讓＋名詞＋變得＋四字形容詞」的寫法。"},
+                    {"example": "小船上裝滿了乾柴和油等易燃物", "same": ["書包裡裝滿了課本和鉛筆等文具", "冰箱裡裝滿了青菜和水果等食材", "盒子裡裝滿了貼紙和卡片等獎品"], "answer": "提著沉重的袋子走出超市", "sameRule": "地點＋裝滿了＋名詞＋和＋名詞＋等＋總稱名詞", "diffRule": "「提著沉重的袋子走出超市」是「動詞＋著＋形容詞＋的＋名詞＋動詞＋出＋地點」的寫法。"},
+                    {"example": "空蕩蕩的桶子", "same": ["亮晶晶的寶石", "暖烘烘的棉被", "軟綿綿的雲朵"], "answer": "教人印象深刻", "sameRule": "疊字形容詞＋的＋名詞", "diffRule": "「教人印象深刻」是「教人＋四字成語／感受」的寫法。"},
+                    {"example": "教人嘖嘖稱奇", "same": ["教人讚不絕口", "教人印象深刻", "教人捧腹大笑"], "answer": "冰箱裡裝滿了青菜和水果等食材", "sameRule": "教人＋四字成語／感受", "diffRule": "「冰箱裡裝滿了青菜和水果等食材」是「地點＋裝滿了＋名詞＋和＋名詞＋等＋總稱名詞」的寫法。"},
+                    {"example": "穿著印有家徽圖案的傳統褲裝", "same": ["拿著裝有水果切盤的透明餐盒", "背著繡有卡通圖案的藍色書包", "戴著畫有星星圖案的可愛帽子"], "answer": "心裡既難過又有些不捨", "sameRule": "動詞＋著＋動詞＋有＋名詞＋的＋形容詞＋名詞", "diffRule": "「心裡既難過又有些不捨」是「心裡＋既＋形容詞＋又＋有些＋形容詞」的寫法。"},
+                    {"example": "強忍著渾身的笑意", "same": ["忍耐著陣陣的肚痛", "壓抑著內心的激動", "懷抱著滿滿的期待"], "answer": "天空綻放的煙火如花朵般美麗", "sameRule": "動詞＋著＋形容詞＋的＋抽象名詞", "diffRule": "「天空綻放的煙火如花朵般美麗」是「名詞＋動詞＋的＋名詞＋如＋名詞＋般＋形容詞」的寫法。"},
+                    {"example": "一臉嚴肅的整理鬍子", "same": ["一臉開心的打開禮物", "一臉緊張的走上舞台", "一臉專心的組裝模型"], "answer": "糖果般既香又甜的味道", "sameRule": "一臉＋形容詞＋的＋動詞＋名詞", "diffRule": "「糖果般既香又甜的味道」是「名詞＋般＋既＋形容詞＋又＋形容詞＋的＋名詞」的寫法。"},
+                    {"example": "心裡既歡喜又有些恐懼", "same": ["心裡既緊張又有些期待", "心裡既難過又有些不捨", "心裡既生氣又有些無奈"], "answer": "背著繡有卡通圖案的藍色書包", "sameRule": "心裡＋既＋形容詞＋又＋有些＋形容詞", "diffRule": "「背著繡有卡通圖案的藍色書包」是「動詞＋著＋動詞＋有＋名詞＋的＋形容詞＋名詞」的寫法。"},
+                    {"example": "無限的懊悔和慈愛", "same": ["滿滿的快樂和幸福", "深深的感謝和祝福", "無窮的勇氣和力量"], "answer": "由大雨引發的淹水", "sameRule": "形容詞＋的＋名詞＋和＋名詞", "diffRule": "「由大雨引發的淹水」是「由＋名詞＋動詞＋的＋名詞」的寫法。"}
+            ],
+            order: [
+                    {"roles": ["讓", "什麼", "變得", "四個字形容"], "phrases": [["讓", "生活", "變得", "多采多姿"], ["讓", "教室", "變得", "熱鬧無比"], ["讓", "心情", "變得", "輕鬆愉快"], ["讓", "房間", "變得", "整齊乾淨"]]},
+                    {"roles": ["想要", "做到什麼", "就得", "要怎麼做"], "phrases": [["想要", "達成目標", "就得", "做出抉擇"], ["想要", "獲得健康", "就得", "規律運動"], ["想要", "考好成績", "就得", "認真複習"], ["想要", "準時到校", "就得", "早點起床"]]},
+                    {"roles": ["由", "什麼", "引發的", "結果"], "phrases": [["由", "黑夜", "引發的", "恐懼"], ["由", "大雨", "引發的", "淹水"], ["由", "玩笑", "引發的", "誤會"], ["由", "努力", "引發的", "成功"]]},
+                    {"roles": ["像什麼一般", "既○又○的", "東西"], "phrases": [["絨毛般", "既細又軟的", "東西"], ["絲線般", "既長又細的", "頭髮"], ["糖果般", "既香又甜的", "味道"], ["棉被般", "既輕又暖的", "外套"]]},
+                    {"roles": ["動作＋著", "怎麼樣的", "東西", "走出", "地點"], "phrases": [["拖著", "疼痛的", "腳", "走出", "洞穴"], ["提著", "沉重的", "袋子", "走出", "超市"], ["拿著", "彩色的", "氣球", "走出", "遊樂園"], ["背著", "厚重的", "書包", "走出", "校門"]]},
+                    {"roles": ["哪裡怎麼樣的", "東西", "如○般", "怎麼樣"], "phrases": [["江面映照的", "波光", "如白日般", "明亮"], ["天空綻放的", "煙火", "如花朵般", "美麗"], ["爸爸煮好的", "濃湯", "如暖陽般", "溫暖"], ["操場傳來的", "笑聲", "如音樂般", "動聽"]]},
+                    {"roles": ["地點", "裝滿了", "○○和○○", "等＋總稱"], "phrases": [["小船上", "裝滿了", "乾柴和油", "等易燃物"], ["書包裡", "裝滿了", "課本和鉛筆", "等文具"], ["冰箱裡", "裝滿了", "青菜和水果", "等食材"], ["盒子裡", "裝滿了", "貼紙和卡片", "等獎品"]]},
+                    {"roles": ["疊字的", "東西"], "phrases": [["空蕩蕩的", "桶子"], ["亮晶晶的", "寶石"], ["暖烘烘的", "棉被"], ["軟綿綿的", "雲朵"]]},
+                    {"roles": ["教人", "四字語詞"], "phrases": [["教人", "嘖嘖稱奇"], ["教人", "讚不絕口"], ["教人", "印象深刻"], ["教人", "捧腹大笑"]]},
+                    {"roles": ["動作＋著", "○有什麼的", "什麼樣子", "東西"], "phrases": [["穿著", "印有家徽圖案的", "傳統", "褲裝"], ["拿著", "裝有水果切盤的", "透明", "餐盒"], ["背著", "繡有卡通圖案的", "藍色", "書包"], ["戴著", "畫有星星圖案的", "可愛", "帽子"]]},
+                    {"roles": ["動作＋著", "怎麼樣的", "感覺"], "phrases": [["強忍著", "渾身的", "笑意"], ["忍耐著", "陣陣的", "肚痛"], ["壓抑著", "內心的", "激動"], ["懷抱著", "滿滿的", "期待"]]},
+                    {"roles": ["一臉", "怎麼樣的", "動作", "東西"], "phrases": [["一臉", "嚴肅的", "整理", "鬍子"], ["一臉", "開心的", "打開", "禮物"], ["一臉", "緊張的", "走上", "舞台"], ["一臉", "專心的", "組裝", "模型"]]},
+                    {"roles": ["心裡", "既＋感覺", "又有些", "另一種感覺"], "phrases": [["心裡", "既歡喜", "又有些", "恐懼"], ["心裡", "既緊張", "又有些", "期待"], ["心裡", "既難過", "又有些", "不捨"], ["心裡", "既生氣", "又有些", "無奈"]]},
+                    {"roles": ["怎麼樣的", "東西", "和", "東西"], "phrases": [["無限的", "懊悔", "和", "慈愛"], ["滿滿的", "快樂", "和", "幸福"], ["深深的", "感謝", "和", "祝福"], ["無窮的", "勇氣", "和", "力量"]]}
+            ],
+            imitate: [
+                    ["讓", {"role": "什麼", "bank": ["教室", "心情", "房間", "生活", "週末"]}, "變得", {"role": "四個字形容", "bank": ["熱鬧無比", "輕鬆愉快", "整齊乾淨", "多采多姿", "溫暖舒服"], "len": 4}],
+                    ["想要", {"role": "想做到什麼", "bank": ["獲得健康", "考好成績", "準時到校", "跑得更快", "交到朋友"]}, "就得", {"role": "要怎麼做", "bank": ["規律運動", "認真複習", "早點起床", "每天練習", "主動打招呼"]}],
+                    ["由", {"role": "原因", "bank": ["大雨", "玩笑", "努力", "停電", "颱風"]}, "引發的", {"role": "結果", "bank": ["淹水", "誤會", "成功", "混亂", "災害"]}],
+                    [{"role": "像什麼", "bank": ["絲線", "糖果", "棉被", "雪花", "棉花"]}, "般既", {"role": "怎麼樣", "bank": ["長", "香", "輕", "白", "軟"], "len": 1}, "又", {"role": "怎麼樣", "bank": ["細", "甜", "暖", "亮", "滑"], "len": 1}, "的", {"role": "東西", "bank": ["頭髮", "味道", "外套", "雲朵", "枕頭"]}],
+                    [{"role": "動作", "bank": ["提", "拿", "背", "抱", "推"], "len": 1}, "著", {"role": "怎麼樣", "bank": ["沉重", "彩色", "厚重", "可愛", "新鮮"]}, "的", {"role": "東西", "bank": ["袋子", "氣球", "書包", "小狗", "花束"]}, "走出", {"role": "地點", "bank": ["超市", "遊樂園", "校門", "教室", "花店"]}],
+                    [{"role": "哪裡", "bank": ["天空", "操場", "海面", "窗外", "花園"]}, {"role": "怎麼了", "bank": ["綻放", "傳來", "映照", "飄來", "照進"]}, "的", {"role": "東西", "bank": ["煙火", "笑聲", "陽光", "花香", "月光"]}, "如", {"role": "像什麼", "bank": ["花朵", "音樂", "寶石", "白日", "糖果"]}, "般", {"role": "怎麼樣", "bank": ["美麗", "動聽", "明亮", "香甜", "溫柔"]}],
+                    [{"role": "地點", "bank": ["書包裡", "冰箱裡", "盒子裡", "櫃子裡", "籃子裡"]}, "裝滿了", {"role": "東西", "bank": ["課本", "青菜", "貼紙", "積木", "蘋果"]}, "和", {"role": "東西", "bank": ["鉛筆", "水果", "卡片", "娃娃", "香蕉"]}, "等", {"role": "總稱", "bank": ["文具", "食材", "獎品", "玩具", "水果"]}],
+                    [{"role": "疊字（像空蕩蕩）", "bank": ["亮晶晶", "暖烘烘", "軟綿綿", "香噴噴", "胖嘟嘟"], "len": 3}, "的", {"role": "東西", "bank": ["寶石", "棉被", "雲朵", "麵包", "小豬"]}],
+                    ["教人", {"role": "四字語詞", "bank": ["讚不絕口", "印象深刻", "捧腹大笑", "目不轉睛", "心花怒放"], "len": 4}],
+                    [{"role": "動作", "bank": ["拿", "背", "戴", "穿", "抱"], "len": 1}, "著", {"role": "○有", "bank": ["裝有", "繡有", "畫有", "印有", "寫有"], "len": 2}, {"role": "什麼", "bank": ["水果切盤", "卡通圖案", "星星圖案", "我的名字", "小熊圖案"]}, "的", {"role": "什麼樣子", "bank": ["透明", "藍色", "可愛", "漂亮", "粉紅色"]}, {"role": "東西", "bank": ["餐盒", "書包", "帽子", "衣服", "水壺"]}],
+                    [{"role": "動作", "bank": ["忍耐", "壓抑", "懷抱", "強忍", "帶"]}, "著", {"role": "怎麼樣", "bank": ["陣陣", "內心", "滿滿", "渾身", "深深"]}, "的", {"role": "感覺", "bank": ["肚痛", "激動", "期待", "笑意", "思念"]}],
+                    ["一臉", {"role": "怎麼樣", "bank": ["開心", "緊張", "專心", "得意", "害羞"]}, "的", {"role": "動作", "bank": ["打開", "走上", "組裝", "收下", "看著"]}, {"role": "東西", "bank": ["禮物", "舞台", "模型", "獎狀", "照片"]}],
+                    ["心裡既", {"role": "感覺", "bank": ["緊張", "難過", "生氣", "開心", "害怕"]}, "又有些", {"role": "另一種感覺", "bank": ["期待", "不捨", "無奈", "害羞", "興奮"]}],
+                    [{"role": "怎麼樣", "bank": ["滿滿", "深深", "無窮", "大大", "濃濃"]}, "的", {"role": "東西", "bank": ["快樂", "感謝", "勇氣", "溫暖", "愛心"]}, "和", {"role": "東西", "bank": ["幸福", "祝福", "力量", "關懷", "希望"]}]
+            ]
+        };
+
+        lessonsData.sentences2 = {
+            title: "句型練習2",
+            find: [
+                    {"pattern": "不只……還……", "words": ["不只", "還"], "same": ["妹妹不只會彈鋼琴，還會拉小提琴。", "這家早餐店不只東西好吃，老闆還很親切。", "哥哥不只功課很好，還是學校的田徑隊員。"], "answer": "媽媽一面哼著歌，一面在廚房裡做晚餐。", "diffWords": ["一面"], "diffPattern": "一面……一面……"},
+                    {"pattern": "有……也有……", "words": ["也有", "有"], "same": ["公園裡有在盪鞦韆的小朋友，也有在散步的爺爺奶奶。", "菜市場裡有新鮮的青菜，也有香甜的水果。", "我的書包裡有國語課本，也有彩色筆。"], "answer": "這支鉛筆是你的，還是弟弟的？", "diffWords": ["還是", "是"], "diffPattern": "是……還是……"},
+                    {"pattern": "除了……還……更……", "words": ["除了", "還", "更"], "same": ["除了多喝溫開水，我們還要多休息，更要記得準時吃藥。", "假日的圖書館除了能看書，還能聽故事，更能認識新朋友。", "運動會上除了跑步比賽，還有拔河比賽，更有精彩的啦啦隊表演。"], "answer": "小狗趴在門口等主人，直到爸爸回家才開心地搖尾巴。", "diffWords": ["直到", "才"], "diffPattern": "直到……才……"},
+                    {"pattern": "……然後……", "words": ["然後"], "same": ["我每天回家都會先洗手，然後再去吃點心。", "爸爸把青菜洗乾淨，然後放進鍋子裡炒。", "大家先在教室集合，然後一起排隊去操場。"], "answer": "與其在家裡一直看電視，不如去操場打球運動。", "diffWords": ["與其", "不如"], "diffPattern": "與其……不如……"},
+                    {"pattern": "若……就……", "words": ["若", "就"], "same": ["若明天早上下大雨，我們就取消去公園野餐的計畫。", "若忘記帶鑰匙，就得在門口等媽媽回來。", "若有不懂的題目，就應該舉手請教老師。"], "answer": "小寶寶餓了，在床上又是踢腳，又是大哭。", "diffWords": ["又是"], "diffPattern": "又是……又是……"},
+                    {"pattern": "要……就必須……", "words": ["要", "就必須"], "same": ["要想擁有健康的身體，就必須養成運動的好習慣。", "要讓教室保持整潔，每個人就必須把垃圾丟進垃圾桶。", "要在比賽中獲勝，隊員們就必須團結合作。"], "answer": "當太陽下山，我們才依依不捨地離開海邊。", "diffWords": ["當", "才"], "diffPattern": "當……才……"},
+                    {"pattern": "……隨後……", "words": ["隨後"], "same": ["老師走進教室，全班同學隨後站起來敬禮。", "爸爸先搭捷運到車站，媽媽和我隨後也到了。", "裁判吹響哨子，選手們隨後衝出起跑線。"], "answer": "為了保護地球，我們出門買東西都會自備購物袋。", "diffWords": ["為了"], "diffPattern": "為了……"},
+                    {"pattern": "直到……才……", "words": ["直到", "才"], "same": ["哥哥一直寫作業，直到晚上八點才吃完飯。", "小狗趴在門口等主人，直到爸爸回家才開心地搖尾巴。", "我們在雨棚下躲雨，直到太陽出來才繼續走路。"], "answer": "我本來以為這道菜很辣，沒想到吃起來反而甜甜的。", "diffWords": ["反而"], "diffPattern": "……反而……"},
+                    {"pattern": "要是……就……", "words": ["要是", "就"], "same": ["要是睡覺前吃太多糖果，就容易蛀牙。", "要是你今天早點出門，就不會錯過公車了。", "要是天氣太冷，就記得多加一件外套。"], "answer": "學校的圖書館既寬敞亦明亮，是閱讀的好地方。", "diffWords": ["既", "亦"], "diffPattern": "既……亦……"},
+                    {"pattern": "既是……也是……", "words": ["既是", "也是"], "same": ["媽媽既是我的家人，也是最了解我的朋友。", "這台平板電腦既是我的學習工具，也是我看動畫的螢幕。", "公園裡的這棵大榕樹，既是鳥兒的家，也是大家乘涼的好地方。"], "answer": "只要不放棄，你一定可以完成這幅拼圖。", "diffWords": ["只要", "一定"], "diffPattern": "只要……一定……"},
+                    {"pattern": "與其……不如……", "words": ["與其", "不如"], "same": ["與其在家裡一直看電視，不如去操場打球運動。", "與其為考不好而難過，不如趕快把錯的題目訂正學會。", "與其抱怨天氣太熱，不如打開電風扇吹吹涼風。"], "answer": "爸爸把青菜洗乾淨，然後放進鍋子裡炒。", "diffWords": ["然後"], "diffPattern": "……然後……"},
+                    {"pattern": "即使……也……", "words": ["即使", "也"], "same": ["即使下雨天不能出去玩，我們也能在家裡拼圖。", "即使題目看起來很難，只要慢慢想也一定能算出來。", "即使跌倒擦破了皮，弟弟也沒有哭出來。"], "answer": "裁判吹響哨子，選手們隨後衝出起跑線。", "diffWords": ["隨後"], "diffPattern": "……隨後……"},
+                    {"pattern": "……也……", "words": ["也"], "same": ["姐姐喜歡吃冰淇淋，我也非常喜歡。", "這條圍巾很保暖，顏色也很好看。", "小貓吃飽了，小狗也吃飽了。"], "answer": "昨天晚上太晚睡了，所以我今天上課一直打哈欠。", "diffWords": ["因為", "所以"], "diffPattern": "……所以……"},
+                    {"pattern": "固然……但……", "words": ["固然", "但"], "same": ["玩遊戲固然有趣，但還是要把作業寫完才行。", "成績好固然重要，但保持誠實和禮貌更重要。", "買新衣服固然開心，但也要愛惜原本的衣服。"], "answer": "菜市場裡有新鮮的青菜，也有香甜的水果。", "diffWords": ["也有", "有"], "diffPattern": "有……也有……"},
+                    {"pattern": "既……亦……", "words": ["既", "亦"], "same": ["老師說的故事既生動亦有趣，大家都聽得入迷。", "學校的圖書館既寬敞亦明亮，是閱讀的好地方。", "爺爺做的木雕既精美亦實用，讓我非常佩服。"], "answer": "若有不懂的題目，就應該舉手請教老師。", "diffWords": ["若", "就"], "diffPattern": "若……就……"},
+                    {"pattern": "除了……更……", "words": ["除了", "更"], "same": ["春天除了花朵開得很美，氣候更令人感到舒服。", "這位大姐姐除了功課好，人品更受大家稱讚。", "多吃蔬菜除了能補充營養，更能幫助腸胃消化。"], "answer": "即使跌倒擦破了皮，弟弟也沒有哭出來。", "diffWords": ["即使", "也"], "diffPattern": "即使……也……"},
+                    {"pattern": "……反而……", "words": ["反而"], "same": ["哥哥沒有因為輸掉比賽而放棄，反而更加努力練習。", "外面已經停雨了，風卻反而越吹越大。", "我本來以為這道菜很辣，沒想到吃起來反而甜甜的。"], "answer": "妹妹不只會彈鋼琴，還會拉小提琴。", "diffWords": ["不只", "還"], "diffPattern": "不只……還……"},
+                    {"pattern": "又是……又是……", "words": ["又是"], "same": ["下雨天的早上，我又是找不到雨傘，又是忘了帶水壺。", "小寶寶餓了，在床上又是踢腳，又是大哭。", "媽媽一下班回到家，又是煮晚餐，又是洗衣服，非常辛苦。"], "answer": "要在比賽中獲勝，隊員們就必須團結合作。", "diffWords": ["要", "就必須"], "diffPattern": "要……就必須……"},
+                    {"pattern": "是……還是……", "words": ["還是", "是"], "same": ["今天的午餐你想吃炒飯，還是吃湯麵？", "這支鉛筆是你的，還是弟弟的？", "明天我們是去動物園玩，還是去科學館呢？"], "answer": "多吃蔬菜除了能補充營養，更能幫助腸胃消化。", "diffWords": ["除了", "更"], "diffPattern": "除了……更……"},
+                    {"pattern": "為了……", "words": ["為了"], "same": ["為了能準時起床，我睡覺前特別設好了鬧鐘。", "為了參加下個月的比賽，大家每天下課都在認真練習。", "為了保護地球，我們出門買東西都會自備購物袋。"], "answer": "媽媽既是我的家人，也是最了解我的朋友。", "diffWords": ["既是", "也是"], "diffPattern": "既是……也是……"},
+                    {"pattern": "一面……一面……", "words": ["一面"], "same": ["媽媽一面哼著歌，一面在廚房裡做晚餐。", "我們一面吃著餅乾，一面看有趣的卡通。", "弟弟一面散步，一面數著路上的小石頭。"], "answer": "運動會上除了跑步比賽，還有拔河比賽，更有精彩的啦啦隊表演。", "diffWords": ["除了", "還", "更"], "diffPattern": "除了……還……更……"},
+                    {"pattern": "當……才……", "words": ["當", "才"], "same": ["當我打開書包，才發現忘記帶聯絡簿了。", "當太陽下山，我們才依依不捨地離開海邊。", "當媽媽叫我起床，我才知道已經天亮了。"], "answer": "小貓吃飽了，小狗也吃飽了。", "diffWords": ["也"], "diffPattern": "……也……"},
+                    {"pattern": "……所以……", "words": ["因為", "所以"], "same": ["昨天晚上太晚睡了，所以我今天上課一直打哈欠。", "外面風吹得好冷，所以出門一定要戴上帽子和圍巾。", "因為哥哥認真準備，所以這次考試進步了非常多。"], "answer": "弟弟一面散步，一面數著路上的小石頭。", "diffWords": ["一面"], "diffPattern": "一面……一面……"},
+                    {"pattern": "只要……一定……", "words": ["只要", "一定"], "same": ["只要每天認真練習，一定能把字寫得越來越漂亮。", "只要大家齊心協力，一定能把教室打掃得非常乾淨。", "只要不放棄，你一定可以完成這幅拼圖。"], "answer": "與其抱怨天氣太熱，不如打開電風扇吹吹涼風。", "diffWords": ["與其", "不如"], "diffPattern": "與其……不如……"}
+            ],
+            fill: [
+                    {"pattern": "不只……還……", "first": "不只", "answer": "還", "wrong": ["一面", "不如"]},
+                    {"pattern": "有……也有……", "first": "有", "answer": "也有", "wrong": ["不如", "隨後", "一面"]},
+                    {"pattern": "除了……還……更……", "first": "還", "given": ["除了", "還"], "answer": "更", "wrong": ["不如", "一面", "又是"]},
+                    {"pattern": "……然後……", "first": "", "answer": "然後", "wrong": ["又是", "一面", "反而"]},
+                    {"pattern": "若……就……", "first": "若", "answer": "就", "wrong": ["一面", "又是"]},
+                    {"pattern": "要……就必須……", "first": "要", "answer": "就必須", "wrong": ["一面", "又是", "反而"]},
+                    {"pattern": "……隨後……", "first": "", "answer": "隨後", "wrong": ["一面", "又是", "為了"]},
+                    {"pattern": "直到……才……", "first": "直到", "answer": "才", "wrong": ["一面", "又是", "亦"]},
+                    {"pattern": "要是……就……", "first": "要是", "answer": "就", "wrong": ["一面", "又是"]},
+                    {"pattern": "既是……也是……", "first": "既是", "answer": "也是", "wrong": ["一面", "不如", "隨後"]},
+                    {"pattern": "與其……不如……", "first": "與其", "answer": "不如", "wrong": ["一面", "所以", "也是"]},
+                    {"pattern": "即使……也……", "first": "即使", "answer": "也", "wrong": ["一面", "所以", "不如"]},
+                    {"pattern": "……也……", "first": "", "answer": "也", "wrong": ["一面", "不如", "所以"]},
+                    {"pattern": "固然……但……", "first": "固然", "answer": "但", "wrong": ["一面", "所以", "才"]},
+                    {"pattern": "既……亦……", "first": "既", "answer": "亦", "wrong": ["一面", "所以", "才"]},
+                    {"pattern": "除了……更……", "first": "除了", "answer": "更", "wrong": ["一面", "不如", "所以"]},
+                    {"pattern": "……反而……", "first": "", "answer": "反而", "wrong": ["一面", "為了", "又是"]},
+                    {"pattern": "又是……又是……", "first": "又是", "answer": "又是", "wrong": ["一面", "不如", "為了"]},
+                    {"pattern": "是……還是……", "first": "", "answer": "還是", "wrong": ["一面", "所以", "才"]},
+                    {"pattern": "為了……", "first": "", "answer": "為了", "wrong": ["一面", "還是", "反而"]},
+                    {"pattern": "一面……一面……", "first": "一面", "answer": "一面", "wrong": ["不如", "所以", "才"]},
+                    {"pattern": "當……才……", "first": "當", "answer": "才", "wrong": ["一面", "不如", "又是"]},
+                    {"pattern": "……所以……", "first": "", "answer": "所以", "wrong": ["一面", "反而", "才"]},
+                    {"pattern": "只要……一定……", "first": "只要", "answer": "一定", "wrong": ["一面", "不如", "反而"]}
+            ],
+            write: [
+                    [{"role": "誰", "bank": ["妹妹", "哥哥", "小明", "我"]}, "不只", {"role": "會什麼", "bank": ["會唱歌", "會游泳", "功課好", "很有禮貌"]}, "，還", {"role": "還會什麼", "bank": ["會跳舞", "會騎腳踏車", "很會畫畫", "很愛幫助別人"]}, "。"],
+                    [{"role": "哪裡", "bank": ["公園裡", "教室裡", "冰箱裡", "動物園裡"]}, "有", {"role": "第一種", "bank": ["溜滑梯", "課桌椅", "牛奶", "大象"]}, "，也有", {"role": "第二種", "bank": ["盪鞦韆", "黑板", "雞蛋", "長頸鹿"]}, "。"],
+                    ["除了", {"role": "第一件事", "bank": ["多喝水", "認真上課", "早睡早起", "多吃蔬菜"]}, "，我們還要", {"role": "第二件事", "bank": ["多運動", "按時寫作業", "常洗手", "多喝牛奶"]}, "，更要", {"role": "最重要的事", "bank": ["保持好心情", "每天複習", "注意安全", "少吃零食"]}, "。"],
+                    [{"role": "誰", "bank": ["我", "媽媽", "弟弟", "大家"]}, "先", {"role": "做什麼", "bank": ["洗手", "把衣服晾好", "寫完功課", "排好隊"]}, "，然後", {"role": "再做什麼", "bank": ["吃點心", "去買菜", "看卡通", "走進禮堂"]}, "。"],
+                    ["若", {"role": "什麼情況", "bank": ["明天下雨", "功課寫完了", "肚子餓了", "身體不舒服"]}, "，就", {"role": "怎麼做", "bank": ["留在家裡看書", "可以出去玩", "先吃一點餅乾", "要告訴老師"]}, "。"],
+                    ["要", {"role": "想做到什麼", "bank": ["考到好成績", "保持牙齒健康", "跑得更快", "交到好朋友"]}, "，就必須", {"role": "怎麼做", "bank": ["每天認真複習", "每天好好刷牙", "天天練習跑步", "主動關心別人"]}, "。"],
+                    [{"role": "誰先做什麼", "bank": ["老師走進教室", "爸爸打開大門", "哥哥跳下泳池", "公車停了下來"]}, "，", {"role": "誰", "bank": ["同學們", "小狗", "弟弟", "乘客們"]}, "隨後", {"role": "跟著做什麼", "bank": ["安靜下來", "衝了出去", "也跳了下去", "走下車"]}, "。"],
+                    [{"role": "誰在做什麼", "bank": ["小明一直看書", "大家在門口排隊", "妹妹在公園玩", "我們在路邊等公車"]}, "，直到", {"role": "什麼時候", "bank": ["天黑了", "門打開了", "媽媽來接她", "公車來了"]}, "才", {"role": "做什麼", "bank": ["回家吃飯", "走進去", "依依不捨地回家", "鬆了一口氣"]}, "。"],
+                    ["要是", {"role": "什麼情況", "bank": ["晚上太晚睡", "沒有吃早餐", "忘記帶雨傘", "不小心跌倒"]}, "，就", {"role": "會怎麼樣", "bank": ["會遲到", "容易肚子餓", "會被雨淋濕", "要趕快擦藥"]}, "。"],
+                    [{"role": "誰或什麼", "bank": ["爸爸", "這本書", "這座公園", "我的小狗"]}, "既是", {"role": "第一個身分", "bank": ["我的家人", "我的老師", "大家運動的地方", "我的寵物"]}, "，也是", {"role": "第二個身分", "bank": ["最會說故事的人", "最好的禮物", "小鳥的家", "我的好夥伴"]}, "。"],
+                    ["與其", {"role": "不太好的做法", "bank": ["一直看電視", "在旁邊抱怨", "生氣大叫", "一直玩手機"]}, "，不如", {"role": "比較好的做法", "bank": ["出去運動", "動手幫忙", "深呼吸冷靜一下", "看一本好書"]}, "。"],
+                    ["即使", {"role": "遇到什麼困難", "bank": ["外面下大雨", "題目很難", "走得很累", "輸了比賽"]}, "，", {"role": "誰", "bank": ["我", "弟弟", "大家", "小明"]}, "也", {"role": "還是會怎麼做", "bank": ["會準時到校", "要想出答案", "要走到終點", "不會難過太久"]}, "。"],
+                    [{"role": "誰或什麼", "bank": ["姐姐", "這件衣服", "小貓", "爸爸"]}, {"role": "怎麼樣", "bank": ["喜歡畫畫", "很保暖", "吃飽了", "很早起床"]}, "，", {"role": "另一個", "bank": ["我", "顏色", "小狗", "媽媽"]}, "也", {"role": "一樣怎麼樣", "bank": ["喜歡唱歌", "很漂亮", "睡著了", "很早出門"]}, "。"],
+                    [{"role": "做什麼", "bank": ["玩遊戲", "看電視", "吃糖果", "買玩具"]}, "固然", {"role": "有什麼好處", "bank": ["很有趣", "很輕鬆", "很好吃", "很開心"]}, "，但", {"role": "也要注意", "bank": ["要先寫完功課", "要保護眼睛", "要記得刷牙", "要愛惜舊玩具"]}, "。"],
+                    [{"role": "什麼東西", "bank": ["這本故事書", "新的教室", "奶奶做的蛋糕", "學校的操場"]}, "既", {"role": "怎麼樣", "bank": ["有趣", "明亮", "香甜", "寬廣"]}, "亦", {"role": "也怎麼樣", "bank": ["好看", "乾淨", "鬆軟", "平坦"]}, "。"],
+                    [{"role": "做什麼事", "bank": ["多運動", "多閱讀", "早睡早起", "多喝水"]}, "除了", {"role": "第一個好處", "bank": ["能讓身體健康", "能學到知識", "能長得高", "能幫助消化"]}, "，更", {"role": "更大的好處", "bank": ["能讓心情變好", "能讓作文進步", "能讓精神很好", "能讓皮膚漂亮"]}, "。"],
+                    [{"role": "本來的情況", "bank": ["我以為題目很難", "天氣變冷了", "哥哥輸了比賽", "弟弟跌倒了"]}, "，沒想到", {"role": "誰或什麼", "bank": ["題目", "小狗", "哥哥", "弟弟"]}, "反而", {"role": "相反的結果", "bank": ["很簡單", "更想出去玩", "更加努力練習", "笑了出來"]}, "。"],
+                    [{"role": "誰", "bank": ["小寶寶", "媽媽", "我", "弟弟"]}, "又是", {"role": "做什麼", "bank": ["踢腳", "煮晚餐", "找不到雨傘", "唱歌"]}, "，又是", {"role": "又做什麼", "bank": ["大哭", "洗衣服", "忘了帶水壺", "跳舞"]}, "。"],
+                    [{"role": "什麼", "bank": ["這支鉛筆", "這本書", "明天", "這件外套"]}, "是", {"role": "第一個選擇", "bank": ["你的", "哥哥的", "去動物園", "紅色的"]}, "，還是", {"role": "第二個選擇", "bank": ["弟弟的", "妹妹的", "去科學館", "藍色的"]}, "？"],
+                    ["為了", {"role": "想做到什麼", "bank": ["準時起床", "參加比賽", "保護地球", "身體健康"]}, "，", {"role": "誰", "bank": ["我", "大家", "我們", "爸爸"]}, {"role": "做什麼", "bank": ["設好鬧鐘", "每天認真練習", "自備購物袋", "每天去跑步"]}, "。"],
+                    [{"role": "誰", "bank": ["媽媽", "我們", "弟弟", "爺爺"]}, "一面", {"role": "做什麼", "bank": ["哼著歌", "吃著餅乾", "散步", "喝茶"]}, "，一面", {"role": "同時做什麼", "bank": ["做晚餐", "看卡通", "數石頭", "看報紙"]}, "。"],
+                    ["當", {"role": "什麼時候", "bank": ["我打開書包", "太陽下山", "媽媽叫我起床", "鈴聲響起"]}, "，", {"role": "誰", "bank": ["我", "我們", "弟弟", "同學們"]}, "才", {"role": "發現或做什麼", "bank": ["發現忘了帶便當", "離開海邊", "知道天亮了", "走進教室"]}, "。"],
+                    [{"role": "原因", "bank": ["昨天太晚睡", "外面很冷", "哥哥認真準備", "今天是我的生日"]}, "，所以", {"role": "結果", "bank": ["我上課一直打哈欠", "出門要戴圍巾", "考試進步很多", "媽媽買了蛋糕"]}, "。"],
+                    ["只要", {"role": "做到什麼", "bank": ["每天認真練習", "大家齊心協力", "不放棄", "多讀書"]}, "，", {"role": "誰", "bank": ["你", "我們", "大家", "我"]}, "一定", {"role": "會有什麼結果", "bank": ["會越來越進步", "能把教室打掃乾淨", "可以完成拼圖", "能寫好作文"]}, "。"]
             ]
         };
 
@@ -1375,10 +1479,14 @@
             document.querySelectorAll('[id^="btn-lesson"]').forEach(btn => {
                 btn.className = "px-3 py-1.5 rounded-xl font-black text-sm transition text-amber-950 hover:bg-amber-300/50";
             });
-            const phrasesBtn = document.getElementById('btn-phrases');
-            if (phrasesBtn) phrasesBtn.className = "px-3 py-1.5 rounded-xl font-black text-sm text-teal-900 bg-amber-200 hover:bg-amber-100 transition border-2 border-teal-300";
-            const sentencesBtn = document.getElementById('btn-sentences');
-            if (sentencesBtn) sentencesBtn.className = "px-3 py-1.5 rounded-xl font-black text-sm text-indigo-900 bg-amber-200 hover:bg-amber-100 transition border-2 border-indigo-300";
+            ['btn-phrases', 'btn-phrases2'].forEach(id => {
+                const btn = document.getElementById(id);
+                if (btn) btn.className = "px-3 py-1.5 rounded-xl font-black text-sm text-teal-900 bg-amber-200 hover:bg-amber-100 transition border-2 border-teal-300";
+            });
+            ['btn-sentences', 'btn-sentences2'].forEach(id => {
+                const btn = document.getElementById(id);
+                if (btn) btn.className = "px-3 py-1.5 rounded-xl font-black text-sm text-indigo-900 bg-amber-200 hover:bg-amber-100 transition border-2 border-indigo-300";
+            });
             const idiomsBtn = document.getElementById('btn-idioms');
             if (idiomsBtn) idiomsBtn.className = "px-3 py-1.5 rounded-xl font-black text-sm text-purple-900 bg-amber-200 hover:bg-amber-100 transition border-2 border-purple-300";
 
@@ -1386,9 +1494,9 @@
             if (activeBtn) {
                 if (lessonKey === 'idioms') {
                     activeBtn.className = "px-3 py-1.5 rounded-xl font-black text-sm text-purple-900 bg-white border-2 border-purple-400 shadow-sm";
-                } else if (lessonKey === 'sentences') {
+                } else if (lessonKey === 'sentences' || lessonKey === 'sentences2') {
                     activeBtn.className = "px-3 py-1.5 rounded-xl font-black text-sm text-indigo-900 bg-white border-2 border-indigo-400 shadow-sm";
-                } else if (lessonKey === 'phrases') {
+                } else if (lessonKey === 'phrases' || lessonKey === 'phrases2') {
                     activeBtn.className = "px-3 py-1.5 rounded-xl font-black text-sm text-teal-900 bg-white border-2 border-teal-400 shadow-sm";
                 } else {
                     activeBtn.className = "px-3 py-1.5 rounded-xl font-black text-sm bg-white text-amber-950 shadow-sm";
@@ -1400,9 +1508,11 @@
                 idioms: ['dictionary', 'drag', 'comic', 'puzzle', 'story'],
                 phrases: ['phrase', 'order', 'imitate'],
                 sentences: ['sfind', 'sfill', 'swrite'],
+                phrases2: ['phrase2', 'order2', 'imitate2'],
+                sentences2: ['sfind2', 'sfill2', 'swrite2'],
                 lesson: ['dictionary', 'match', 'quiz', 'fill']
             };
-            const category = ['idioms', 'phrases', 'sentences'].includes(lessonKey) ? lessonKey : 'lesson';
+            const category = ['idioms', 'phrases', 'sentences', 'phrases2', 'sentences2'].includes(lessonKey) ? lessonKey : 'lesson';
             const visibleTabs = tabsByCategory[category];
 
             const diffPanel = document.getElementById('difficulty-panel');
@@ -1411,7 +1521,7 @@
             const tabDict = document.getElementById('tab-dictionary');
             if (tabDict) tabDict.innerHTML = category === 'idioms' ? '📖 成語字典' : '📖 語詞字典';
 
-            ['dictionary', 'match', 'quiz', 'fill', 'drag', 'comic', 'puzzle', 'phrase', 'order', 'imitate', 'sfind', 'sfill', 'swrite', 'story'].forEach(t => {
+            ['dictionary', 'match', 'quiz', 'fill', 'drag', 'comic', 'puzzle', 'phrase', 'order', 'imitate', 'sfind', 'sfill', 'swrite', 'phrase2', 'order2', 'imitate2', 'sfind2', 'sfill2', 'swrite2', 'story'].forEach(t => {
                 const tab = document.getElementById(`tab-${t}`);
                 if (tab) tab.classList.toggle('hidden', !visibleTabs.includes(t));
             });
@@ -1451,7 +1561,7 @@
             const targetBtn = document.getElementById(`tab-${tabName}`);
             if (targetBtn) targetBtn.classList.add('active');
 
-            ['dictionary', 'match', 'quiz', 'fill', 'drag', 'comic', 'puzzle', 'phrase', 'order', 'imitate', 'sfind', 'sfill', 'swrite', 'story'].forEach(t => {
+            ['dictionary', 'match', 'quiz', 'fill', 'drag', 'comic', 'puzzle', 'phrase', 'order', 'imitate', 'sfind', 'sfill', 'swrite', 'phrase2', 'order2', 'imitate2', 'sfind2', 'sfill2', 'swrite2', 'story'].forEach(t => {
                 const view = document.getElementById(`view-${t}`);
                 if (view) view.classList.add('hidden');
             });
@@ -1466,12 +1576,10 @@
             if (tabName === 'fill') window.initFillGame();
             if (tabName === 'drag') window.initDragGame();
             if (tabName === 'puzzle') window.initPuzzleGame();
-            if (tabName === 'phrase') findGames.phrase.init();
-            if (tabName === 'order') window.initOrderGame();
-            if (tabName === 'imitate') imitateGames.imitate.render();
-            if (tabName === 'sfind') findGames.sfind.init();
-            if (tabName === 'sfill') window.initSentenceFill();
-            if (tabName === 'swrite') imitateGames.swrite.render();
+            if (findGames[tabName]) findGames[tabName].init();
+            if (orderGames[tabName]) orderGames[tabName].init();
+            if (imitateGames[tabName]) imitateGames[tabName].render();
+            if (fillGames[tabName]) fillGames[tabName].init();
             if (tabName === 'story') window.initStoryGame();
         };
 
@@ -2053,7 +2161,7 @@
         };
 
         createFindGame({
-            key: 'phrase', unit: '短語', exampleLabel: '例句', optionSize: 'text-xl', doneTitle: '短語練習完成！',
+            key: 'phrase', unit: '短語', exampleLabel: '例句', optionSize: 'text-xl', doneTitle: '短語練習1完成！',
             intro: '下面有 4 個短語，其中 3 個和例句的寫法一樣，請找出<span class="text-rose-600 font-black">「不一樣」</span>的那一個！',
             questions: () => lessonsData.phrases.questions,
             exampleText: q => q.example,
@@ -2063,7 +2171,7 @@
         });
 
         createFindGame({
-            key: 'sfind', unit: '句子', exampleLabel: '句型', optionSize: 'text-lg md:text-xl leading-relaxed', doneTitle: '句型練習完成！', markWords: true,
+            key: 'sfind', unit: '句子', exampleLabel: '句型', optionSize: 'text-lg md:text-xl leading-relaxed', doneTitle: '句型練習1完成！', markWords: true,
             intro: '下面有 4 個句子，其中 3 個用了上面的句型，請找出<span class="text-rose-600 font-black">「沒有用這個句型」</span>的那一個！',
             questions: () => lessonsData.sentences.find,
             exampleText: q => q.pattern,
@@ -2072,246 +2180,351 @@
             diffText: q => `「${q.answer}」用的是「${q.diffPattern}」。`
         });
 
-        // --- 關聯詞填空 ---
-        let sfillList = [];
-        let currentSfillIdx = 0;
-        let sfillScore = 0;
-        let sfillTriedWrong = false;
+        createFindGame({
+            key: 'phrase2', unit: '短語', exampleLabel: '例句', optionSize: 'text-xl', doneTitle: '短語練習2完成！',
+            intro: '下面有 4 個短語，其中 3 個和例句的寫法一樣，請找出<span class="text-rose-600 font-black">「不一樣」</span>的那一個！',
+            questions: () => lessonsData.phrases2.questions,
+            exampleText: q => q.example,
+            exampleSpeech: q => q.example,
+            sameText: q => q.sameRule,
+            diffText: q => q.diffRule
+        });
 
-        // 句子要從「找不同」題庫裡挑：在答案關聯詞的位置挖空
-        const makeFillQuestion = function(item) {
-            const source = lessonsData.sentences.find.find(f => f.pattern === item.pattern);
-            const sentence = source.same[Math.floor(Math.random() * source.same.length)];
-            const searchFrom = item.first ? sentence.indexOf(item.first) + item.first.length : 0;
-            const pos = sentence.indexOf(item.answer, searchFrom);
-            return { ...item, sentence, before: sentence.slice(0, pos), after: sentence.slice(pos + item.answer.length) };
-        };
+        createFindGame({
+            key: 'sfind2', unit: '句子', exampleLabel: '句型', optionSize: 'text-lg md:text-xl leading-relaxed', doneTitle: '句型練習2完成！', markWords: true,
+            intro: '下面有 4 個句子，其中 3 個用了上面的句型，請找出<span class="text-rose-600 font-black">「沒有用這個句型」</span>的那一個！',
+            questions: () => lessonsData.sentences2.find,
+            exampleText: q => q.pattern,
+            exampleSpeech: q => q.pattern.replace(/……/g, '，').replace(/^，|，$/g, ''),
+            sameText: q => `三個句子都用了「${q.pattern}」，綠色的就是關聯詞。`,
+            diffText: q => `「${q.answer}」用的是「${q.diffPattern}」。`
+        });
 
-        window.initSentenceFill = function() {
-            document.getElementById('sfill-card').classList.remove('hidden');
-            document.getElementById('sfill-result').classList.add('hidden');
-            currentSfillIdx = 0;
-            sfillScore = 0;
-            sfillList = shuffleArray(lessonsData.sentences.fill).map(makeFillQuestion);
-            window.renderSentenceFill();
-        };
+        // --- 關聯詞填空（句型練習1、2 共用） ---
+        // 題目：first 為挖空前已給的關聯詞（找挖空位置用），given 為要標示的關聯詞，answer 填進空格，wrong 為放進去說不通的選項
+        const fillGames = {};
 
-        window.speakSentenceFill = function() {
-            const q = sfillList[currentSfillIdx];
-            if (q) window.speakText(`${q.before}什麼${q.after}`);
-        };
+        const createSentenceFillGame = function(cfg) {
+            const k = cfg.key;
+            const $ = id => document.getElementById(`${k}-${id}`);
+            let list = [], idx = 0, score = 0, triedWrong = false;
 
-        const renderFillSentence = function(q, filled) {
-            const first = q.first ? [q.first] : [];
-            const blank = filled
-                ? `<span class="inline-block px-2 rounded-lg bg-emerald-200 text-emerald-900 border-2 border-emerald-400">${escapeHtml(q.answer)}</span>`
-                : `<span class="inline-block w-[3em] h-[1.3em] align-middle mx-1 rounded-lg bg-white border-2 border-dashed border-teal-400"></span>`;
-            document.getElementById('sfill-sentence').innerHTML = markWords(q.before, first, MARK_GIVEN) + blank + escapeHtml(q.after);
-        };
+            const build = function() {
+                const view = document.getElementById(`view-${k}`);
+                if (view.dataset.built) return;
+                view.dataset.built = '1';
+                view.innerHTML = `
+                    <div class="bg-white p-6 md:p-8 rounded-3xl shadow-lg border-2 border-teal-200 max-w-3xl mx-auto">
+                        <div class="flex justify-between items-center mb-6 border-b border-teal-100 pb-4">
+                            <span id="${k}-progress" class="bg-teal-100 text-teal-800 font-black px-4 py-1.5 rounded-full text-sm"></span>
+                            <span id="${k}-score" class="font-black text-teal-600 text-lg">得分：0</span>
+                        </div>
+                        <div id="${k}-card">
+                            <p class="text-teal-700 font-bold mb-3">句子裡少了一個關聯詞，請選出放進空格裡最合適的語詞！</p>
+                            <div class="bg-teal-50 border-2 border-teal-300 rounded-2xl p-5 mb-6">
+                                <div class="flex justify-end mb-2">
+                                    <button onclick="fillGames.${k}.speak()" class="bg-white hover:bg-teal-100 text-teal-800 font-bold px-3 py-1.5 rounded-xl text-sm border border-teal-200 transition">🔊 聽句子</button>
+                                </div>
+                                <h3 id="${k}-sentence" class="text-2xl md:text-3xl font-black text-gray-800 leading-relaxed"></h3>
+                            </div>
+                            <div id="${k}-options" class="grid grid-cols-2 md:grid-cols-4 gap-4"></div>
+                            <div id="${k}-feedback" class="mt-6 p-4 rounded-2xl font-bold text-center text-lg hidden"></div>
+                            <div class="text-center mt-6">
+                                <button id="${k}-next-btn" onclick="fillGames.${k}.next()" class="hidden px-8 py-3 bg-teal-600 text-white font-black text-lg rounded-2xl hover:bg-teal-700 transition shadow-md">下一題 👉</button>
+                            </div>
+                        </div>
+                        <div id="${k}-result" class="hidden text-center py-8">
+                            <span class="text-6xl mb-4 block">🧩</span>
+                            <h3 class="text-3xl font-black text-teal-950 mb-2">關聯詞填空完成！</h3>
+                            <p id="${k}-final-score" class="text-xl font-bold text-teal-800 mb-6"></p>
+                            <button onclick="fillGames.${k}.init()" class="px-8 py-3 bg-teal-600 text-white font-black text-lg rounded-2xl hover:bg-teal-700 transition shadow-md">再玩一次</button>
+                        </div>
+                    </div>`;
+            };
 
-        window.renderSentenceFill = function() {
-            if (currentSfillIdx >= sfillList.length) {
-                document.getElementById('sfill-card').classList.add('hidden');
-                document.getElementById('sfill-result').classList.remove('hidden');
-                document.getElementById('sfill-final-score').innerText = `第一次就答對 ${sfillScore / 10} 題，總得分：${sfillScore} 分（共 ${sfillList.length * 10} 分）`;
-                window.speakText(`關聯詞填空完成！你獲得了${sfillScore}分！`);
-                return;
-            }
+            // 句子從「找不同」題庫裡挑：在答案關聯詞的位置挖空
+            const makeQuestion = function(item) {
+                const source = cfg.sources().find(f => f.pattern === item.pattern);
+                const sentence = source.same[Math.floor(Math.random() * source.same.length)];
+                const searchFrom = item.first ? sentence.indexOf(item.first) + item.first.length : 0;
+                const pos = sentence.indexOf(item.answer, searchFrom);
+                return { ...item, sentence, before: sentence.slice(0, pos), after: sentence.slice(pos + item.answer.length) };
+            };
 
-            const q = sfillList[currentSfillIdx];
-            sfillTriedWrong = false;
-            document.getElementById('sfill-progress').innerText = `第 ${currentSfillIdx + 1} / ${sfillList.length} 題`;
-            document.getElementById('sfill-score').innerText = `得分：${sfillScore}`;
-            document.getElementById('sfill-feedback').className = "mt-6 p-4 rounded-2xl font-bold text-center text-lg hidden";
-            document.getElementById('sfill-next-btn').classList.add('hidden');
-            renderFillSentence(q, false);
+            const renderSentence = function(q, filled) {
+                const given = q.given || (q.first ? [q.first] : []);
+                const blank = filled
+                    ? `<span class="inline-block px-2 rounded-lg bg-emerald-200 text-emerald-900 border-2 border-emerald-400">${escapeHtml(q.answer)}</span>`
+                    : `<span class="inline-block w-[3em] h-[1.3em] align-middle mx-1 rounded-lg bg-white border-2 border-dashed border-teal-400"></span>`;
+                $('sentence').innerHTML = markWords(q.before, given, MARK_GIVEN) + blank + escapeHtml(q.after);
+            };
 
-            const optContainer = document.getElementById('sfill-options');
-            optContainer.innerHTML = '';
-            shuffleArray([q.answer, ...q.wrong]).forEach(word => {
-                const btn = document.createElement('button');
-                btn.className = "sfill-opt p-4 bg-teal-50 hover:bg-teal-100 border-2 border-teal-200 rounded-2xl font-black text-2xl text-teal-950 transition text-center";
-                btn.textContent = word;
-                btn.dataset.word = word;
-                btn.onclick = () => {
-                    if (!btn.dataset.locked) window.checkSentenceFill(btn, q);
-                };
-                optContainer.appendChild(btn);
-            });
+            const game = {
+                init() {
+                    build();
+                    $('card').classList.remove('hidden');
+                    $('result').classList.add('hidden');
+                    idx = 0;
+                    score = 0;
+                    list = shuffleArray(cfg.items()).map(makeQuestion);
+                    game.render();
+                },
 
-            window.speakSentenceFill();
-        };
+                speak() {
+                    const q = list[idx];
+                    if (q) window.speakText(`${q.before}什麼${q.after}`);
+                },
 
-        window.checkSentenceFill = function(btn, q) {
-            const feedback = document.getElementById('sfill-feedback');
-            feedback.classList.remove('hidden');
+                render() {
+                    if (idx >= list.length) {
+                        $('card').classList.add('hidden');
+                        $('result').classList.remove('hidden');
+                        $('final-score').innerText = `第一次就答對 ${score / 10} 題，總得分：${score} 分（共 ${list.length * 10} 分）`;
+                        window.speakText(`關聯詞填空完成！你獲得了${score}分！`);
+                        return;
+                    }
 
-            if (btn.dataset.word === q.answer) {
-                if (!sfillTriedWrong) sfillScore += 10;
-                document.getElementById('sfill-score').innerText = `得分：${sfillScore}`;
-                document.querySelectorAll('#sfill-options .sfill-opt').forEach(b => b.dataset.locked = '1');
-                btn.classList.remove('bg-teal-50', 'hover:bg-teal-100', 'border-teal-200');
-                btn.classList.add('bg-emerald-100', 'border-emerald-400');
-                renderFillSentence(q, true);
-                feedback.className = "mt-6 p-4 rounded-2xl font-bold text-center text-lg bg-emerald-100 text-emerald-900 border-2 border-emerald-300";
-                feedback.innerText = `⭕ 答對了！這是「${q.pattern}」的句型。`;
-                document.getElementById('sfill-next-btn').classList.remove('hidden');
-                window.speakText(`答對了！${q.sentence}`);
-            } else {
-                sfillTriedWrong = true;
-                btn.dataset.locked = '1';
-                btn.classList.add('opacity-40');
-                feedback.className = "mt-6 p-4 rounded-2xl font-bold text-center text-lg bg-rose-100 text-rose-900 border-2 border-rose-300";
-                feedback.innerText = `❌ 放「${btn.dataset.word}」意思不通喔，再想想看！`;
-                window.speakText('意思不通喔，再想想看！');
-            }
-        };
+                    const q = list[idx];
+                    triedWrong = false;
+                    $('progress').innerText = `第 ${idx + 1} / ${list.length} 題`;
+                    $('score').innerText = `得分：${score}`;
+                    $('feedback').className = "mt-6 p-4 rounded-2xl font-bold text-center text-lg hidden";
+                    $('next-btn').classList.add('hidden');
+                    renderSentence(q, false);
 
-        window.nextSentenceFill = function() {
-            currentSfillIdx++;
-            window.renderSentenceFill();
-        };
+                    const optContainer = $('options');
+                    optContainer.innerHTML = '';
+                    shuffleArray([q.answer, ...q.wrong]).forEach(word => {
+                        const btn = document.createElement('button');
+                        btn.className = "sfill-opt p-4 bg-teal-50 hover:bg-teal-100 border-2 border-teal-200 rounded-2xl font-black text-2xl text-teal-950 transition text-center";
+                        btn.textContent = word;
+                        btn.dataset.word = word;
+                        btn.onclick = () => {
+                            if (!btn.dataset.locked) game.check(btn, q);
+                        };
+                        optContainer.appendChild(btn);
+                    });
 
-        // --- 短語排排看模組 ---
-        let orderList = [];
-        let currentOrderIdx = 0;
-        let orderScore = 0;
-        let orderTriedWrong = false;
-        let orderSlots = [];
+                    game.speak();
+                },
 
-        window.initOrderGame = function() {
-            const card = document.getElementById('order-card');
-            const result = document.getElementById('order-result');
-            if (!card || !result) return;
+                check(btn, q) {
+                    const feedback = $('feedback');
+                    feedback.classList.remove('hidden');
 
-            card.classList.remove('hidden');
-            result.classList.add('hidden');
-            currentOrderIdx = 0;
-            orderScore = 0;
-            // 每一組隨機挑一個練習短語
-            orderList = shuffleArray(lessonsData.phrases.order).map(item => ({
-                roles: item.roles,
-                example: item.phrases[0],
-                target: item.phrases[1 + Math.floor(Math.random() * 3)]
-            }));
-            window.renderOrderQuestion();
-        };
+                    if (btn.dataset.word === q.answer) {
+                        if (!triedWrong) score += 10;
+                        $('score').innerText = `得分：${score}`;
+                        document.querySelectorAll(`#${k}-options .sfill-opt`).forEach(b => b.dataset.locked = '1');
+                        btn.classList.remove('bg-teal-50', 'hover:bg-teal-100', 'border-teal-200');
+                        btn.classList.add('bg-emerald-100', 'border-emerald-400');
+                        renderSentence(q, true);
+                        feedback.className = "mt-6 p-4 rounded-2xl font-bold text-center text-lg bg-emerald-100 text-emerald-900 border-2 border-emerald-300";
+                        feedback.innerText = `⭕ 答對了！這是「${q.pattern}」的句型。`;
+                        $('next-btn').classList.remove('hidden');
+                        window.speakText(`答對了！${q.sentence}`);
+                    } else {
+                        triedWrong = true;
+                        btn.dataset.locked = '1';
+                        btn.classList.add('opacity-40');
+                        feedback.className = "mt-6 p-4 rounded-2xl font-bold text-center text-lg bg-rose-100 text-rose-900 border-2 border-rose-300";
+                        feedback.innerText = `❌ 放「${btn.dataset.word}」意思不通喔，再想想看！`;
+                        window.speakText('意思不通喔，再想想看！');
+                    }
+                },
 
-        window.speakOrderExample = function() {
-            const q = orderList[currentOrderIdx];
-            if (q) window.speakText(`例句：${q.example.join('')}`);
-        };
-
-        window.renderOrderQuestion = function() {
-            if (currentOrderIdx >= orderList.length) {
-                document.getElementById('order-card').classList.add('hidden');
-                document.getElementById('order-result').classList.remove('hidden');
-                document.getElementById('order-final-score').innerText = `第一次就排對 ${orderScore / 10} 題，總得分：${orderScore} 分（共 ${orderList.length * 10} 分）`;
-                window.speakText(`短語排排看完成！你獲得了${orderScore}分！`);
-                return;
-            }
-
-            const q = orderList[currentOrderIdx];
-            orderTriedWrong = false;
-            orderSlots = q.target.map(() => null);
-            document.getElementById('order-progress').innerText = `第 ${currentOrderIdx + 1} / ${orderList.length} 題`;
-            document.getElementById('order-score').innerText = `得分：${orderScore}`;
-            document.getElementById('order-feedback').className = "mt-6 p-4 rounded-2xl font-bold text-center text-lg hidden";
-            document.getElementById('order-next-btn').classList.add('hidden');
-            renderChunkModel(document.getElementById('order-model'), q.example, q.roles);
-
-            // 打亂卡片（不能剛好是正確順序）
-            let cards;
-            do { cards = shuffleArray(q.target); } while (cards.join('|') === q.target.join('|'));
-            const bank = document.getElementById('order-bank');
-            bank.innerHTML = '';
-            cards.forEach(chunk => {
-                const card = document.createElement('button');
-                card.className = "order-card bg-white border-2 border-gray-300 text-gray-900 font-black px-4 py-2 rounded-xl shadow-sm text-xl hover:bg-gray-100 transition";
-                card.textContent = chunk;
-                card.dataset.chunk = chunk;
-                card.onclick = () => window.placeOrderCard(card);
-                bank.appendChild(card);
-            });
-
-            window.renderOrderSlots();
-            window.speakText(`例句：${q.example.join('')}。請照一樣的順序排排看。`);
-        };
-
-        window.renderOrderSlots = function(wrongIdx) {
-            const q = orderList[currentOrderIdx];
-            const box = document.getElementById('order-slots');
-            box.innerHTML = '';
-            orderSlots.forEach((chunk, i) => {
-                const c = roleColors[i % roleColors.length];
-                const col = document.createElement('div');
-                col.className = "flex flex-col items-center";
-                const slot = document.createElement('button');
-                if (chunk) {
-                    const wrong = wrongIdx && wrongIdx.includes(i);
-                    slot.className = `px-3 py-2 rounded-xl border-2 font-black text-xl md:text-2xl min-w-[80px] min-h-[48px] ${wrong ? 'bg-red-100 border-red-500 text-red-800' : c.box}`;
-                    slot.textContent = chunk;
-                    slot.onclick = () => window.returnOrderCard(i);
-                } else {
-                    slot.className = `rounded-xl border-2 border-dashed bg-white min-w-[80px] min-h-[48px] ${c.slot}`;
+                next() {
+                    idx++;
+                    game.render();
                 }
-                const label = document.createElement('span');
-                label.className = `text-xs font-black mt-1 ${c.text}`;
-                label.textContent = q.roles[i];
-                col.appendChild(slot);
-                col.appendChild(label);
-                box.appendChild(col);
-            });
+            };
+            fillGames[k] = game;
         };
 
-        window.placeOrderCard = function(card) {
-            if (card.classList.contains('used')) return;
-            const idx = orderSlots.indexOf(null);
-            if (idx === -1) return;
-            orderSlots[idx] = card.dataset.chunk;
-            card.classList.add('used', 'opacity-30');
-            window.speakText(card.dataset.chunk);
-            window.renderOrderSlots();
-            if (!orderSlots.includes(null)) window.checkOrderAnswer();
+        createSentenceFillGame({ key: 'sfill', items: () => lessonsData.sentences.fill, sources: () => lessonsData.sentences.find });
+        createSentenceFillGame({ key: 'sfill2', items: () => lessonsData.sentences2.fill, sources: () => lessonsData.sentences2.find });
+
+        // --- 短語排排看（短語練習1、2 共用） ---
+        const orderGames = {};
+
+        const createOrderGame = function(cfg) {
+            const k = cfg.key;
+            const $ = id => document.getElementById(`${k}-${id}`);
+            let list = [], idx = 0, score = 0, triedWrong = false, slots = [];
+
+            const build = function() {
+                const view = document.getElementById(`view-${k}`);
+                if (view.dataset.built) return;
+                view.dataset.built = '1';
+                view.innerHTML = `
+                    <div class="bg-white p-6 md:p-8 rounded-3xl shadow-lg border-2 border-teal-200 max-w-4xl mx-auto">
+                        <div class="flex justify-between items-center mb-6 border-b border-teal-100 pb-4">
+                            <span id="${k}-progress" class="bg-teal-100 text-teal-800 font-black px-4 py-1.5 rounded-full text-sm"></span>
+                            <span id="${k}-score" class="font-black text-teal-600 text-lg">得分：0</span>
+                        </div>
+                        <div id="${k}-card">
+                            <p class="text-teal-700 font-bold mb-3">看看例句是怎麼排的，再把下面的小卡片，照<span class="text-rose-600 font-black">一樣的順序</span>排好！</p>
+                            <div class="bg-teal-50 border-2 border-teal-300 rounded-2xl p-5 mb-6">
+                                <div class="flex justify-between items-center mb-3">
+                                    <span class="text-xs font-black text-teal-800 bg-teal-200 px-2 py-0.5 rounded-md">例句</span>
+                                    <button onclick="orderGames.${k}.speakExample()" class="bg-white hover:bg-teal-100 text-teal-800 font-bold px-3 py-1.5 rounded-xl text-sm border border-teal-200 transition">🔊 聽例句</button>
+                                </div>
+                                <div id="${k}-model" class="flex flex-wrap items-start gap-2"></div>
+                            </div>
+                            <p class="text-sm font-black text-gray-500 mb-2">我的答案（點一下已放好的卡片可以拿回來）：</p>
+                            <div id="${k}-slots" class="flex flex-wrap items-start gap-2 mb-6 min-h-[80px] p-4 bg-slate-50 rounded-2xl border border-slate-200"></div>
+                            <p class="text-sm font-black text-gray-500 mb-2">小卡片（照順序點選）：</p>
+                            <div id="${k}-bank" class="flex flex-wrap gap-3 min-h-[60px] p-4 bg-amber-50 rounded-2xl border border-amber-200"></div>
+                            <div id="${k}-feedback" class="mt-6 p-4 rounded-2xl font-bold text-center text-lg hidden"></div>
+                            <div class="text-center mt-6">
+                                <button id="${k}-next-btn" onclick="orderGames.${k}.next()" class="hidden px-8 py-3 bg-teal-600 text-white font-black text-lg rounded-2xl hover:bg-teal-700 transition shadow-md">下一題 👉</button>
+                            </div>
+                        </div>
+                        <div id="${k}-result" class="hidden text-center py-8">
+                            <span class="text-6xl mb-4 block">🧱</span>
+                            <h3 class="text-3xl font-black text-teal-950 mb-2">短語排排看完成！</h3>
+                            <p id="${k}-final-score" class="text-xl font-bold text-teal-800 mb-6"></p>
+                            <button onclick="orderGames.${k}.init()" class="px-8 py-3 bg-teal-600 text-white font-black text-lg rounded-2xl hover:bg-teal-700 transition shadow-md">再玩一次</button>
+                        </div>
+                    </div>`;
+            };
+
+            const renderSlots = function(wrongIdx) {
+                const q = list[idx];
+                const box = $('slots');
+                box.innerHTML = '';
+                slots.forEach((cardIdx, i) => {
+                    const c = roleColors[i % roleColors.length];
+                    const col = document.createElement('div');
+                    col.className = "flex flex-col items-center";
+                    const slot = document.createElement('button');
+                    if (cardIdx !== null) {
+                        const wrong = wrongIdx && wrongIdx.includes(i);
+                        slot.className = `px-3 py-2 rounded-xl border-2 font-black text-xl md:text-2xl min-w-[80px] min-h-[48px] ${wrong ? 'bg-red-100 border-red-500 text-red-800' : c.box}`;
+                        slot.textContent = q.cards[cardIdx];
+                        slot.onclick = () => game.returnCard(i);
+                    } else {
+                        slot.className = `rounded-xl border-2 border-dashed bg-white min-w-[80px] min-h-[48px] ${c.slot}`;
+                    }
+                    const label = document.createElement('span');
+                    label.className = `text-xs font-black mt-1 ${c.text}`;
+                    label.textContent = q.roles[i];
+                    col.appendChild(slot);
+                    col.appendChild(label);
+                    box.appendChild(col);
+                });
+            };
+
+            const game = {
+                init() {
+                    build();
+                    $('card').classList.remove('hidden');
+                    $('result').classList.add('hidden');
+                    idx = 0;
+                    score = 0;
+                    // 每一組隨機挑一個練習短語
+                    list = shuffleArray(cfg.items()).map(item => {
+                        const target = item.phrases[1 + Math.floor(Math.random() * (item.phrases.length - 1))];
+                        let cards;
+                        do { cards = shuffleArray(target); } while (cards.join('|') === target.join('|'));
+                        return { roles: item.roles, example: item.phrases[0], target, cards };
+                    });
+                    game.render();
+                },
+
+                speakExample() {
+                    const q = list[idx];
+                    if (q) window.speakText(`例句：${q.example.join('')}`);
+                },
+
+                render() {
+                    if (idx >= list.length) {
+                        $('card').classList.add('hidden');
+                        $('result').classList.remove('hidden');
+                        $('final-score').innerText = `第一次就排對 ${score / 10} 題，總得分：${score} 分（共 ${list.length * 10} 分）`;
+                        window.speakText(`短語排排看完成！你獲得了${score}分！`);
+                        return;
+                    }
+
+                    const q = list[idx];
+                    triedWrong = false;
+                    slots = q.target.map(() => null);
+                    $('progress').innerText = `第 ${idx + 1} / ${list.length} 題`;
+                    $('score').innerText = `得分：${score}`;
+                    $('feedback').className = "mt-6 p-4 rounded-2xl font-bold text-center text-lg hidden";
+                    $('next-btn').classList.add('hidden');
+                    renderChunkModel($('model'), q.example, q.roles);
+
+                    const bank = $('bank');
+                    bank.innerHTML = '';
+                    q.cards.forEach((chunk, cardIdx) => {
+                        const card = document.createElement('button');
+                        card.className = "order-card bg-white border-2 border-gray-300 text-gray-900 font-black px-4 py-2 rounded-xl shadow-sm text-xl hover:bg-gray-100 transition";
+                        card.textContent = chunk;
+                        card.dataset.chunk = chunk;
+                        card.dataset.card = cardIdx;
+                        card.onclick = () => game.placeCard(card);
+                        bank.appendChild(card);
+                    });
+
+                    renderSlots();
+                    window.speakText(`例句：${q.example.join('')}。請照一樣的順序排排看。`);
+                },
+
+                placeCard(card) {
+                    if (card.classList.contains('used')) return;
+                    const i = slots.indexOf(null);
+                    if (i === -1) return;
+                    slots[i] = Number(card.dataset.card);
+                    card.classList.add('used', 'opacity-30');
+                    window.speakText(card.dataset.chunk);
+                    renderSlots();
+                    if (!slots.includes(null)) game.check();
+                },
+
+                returnCard(i) {
+                    if (!$('next-btn').classList.contains('hidden')) return; // 已答對就不能再改
+                    const cardIdx = slots[i];
+                    slots[i] = null;
+                    const card = document.querySelector(`#${k}-bank .order-card[data-card="${cardIdx}"]`);
+                    if (card) card.classList.remove('used', 'opacity-30');
+                    $('feedback').classList.add('hidden');
+                    renderSlots();
+                },
+
+                check() {
+                    const q = list[idx];
+                    const feedback = $('feedback');
+                    // 比對文字（同樣的字卡放哪一張都算對）
+                    const wrongIdx = slots.map((cardIdx, i) => q.cards[cardIdx] === q.target[i] ? -1 : i).filter(i => i !== -1);
+                    feedback.classList.remove('hidden');
+
+                    if (wrongIdx.length === 0) {
+                        if (!triedWrong) score += 10;
+                        $('score').innerText = `得分：${score}`;
+                        feedback.className = "mt-6 p-4 rounded-2xl font-bold text-center text-lg bg-emerald-100 text-emerald-900 border-2 border-emerald-300";
+                        feedback.innerText = `⭕ 排對了！「${q.target.join('')}」`;
+                        $('next-btn').classList.remove('hidden');
+                        window.speakText(`排對了！${q.target.join('')}`);
+                    } else {
+                        triedWrong = true;
+                        feedback.className = "mt-6 p-4 rounded-2xl font-bold text-center text-lg bg-rose-100 text-rose-900 border-2 border-rose-300";
+                        feedback.innerText = "❌ 紅色的卡片放錯位置了，點一下拿回來，對照例句再排排看！";
+                        window.speakText('有卡片放錯位置了，再排排看！');
+                        renderSlots(wrongIdx);
+                    }
+                },
+
+                next() {
+                    idx++;
+                    game.render();
+                }
+            };
+            orderGames[k] = game;
         };
 
-        window.returnOrderCard = function(i) {
-            if (!document.getElementById('order-next-btn').classList.contains('hidden')) return; // 已答對就不能再改
-            const chunk = orderSlots[i];
-            orderSlots[i] = null;
-            document.querySelectorAll('#order-bank .order-card').forEach(c => {
-                if (c.dataset.chunk === chunk) c.classList.remove('used', 'opacity-30');
-            });
-            document.getElementById('order-feedback').classList.add('hidden');
-            window.renderOrderSlots();
-        };
-
-        window.checkOrderAnswer = function() {
-            const q = orderList[currentOrderIdx];
-            const feedback = document.getElementById('order-feedback');
-            const wrongIdx = orderSlots.map((chunk, i) => chunk === q.target[i] ? -1 : i).filter(i => i !== -1);
-            feedback.classList.remove('hidden');
-
-            if (wrongIdx.length === 0) {
-                if (!orderTriedWrong) orderScore += 10;
-                document.getElementById('order-score').innerText = `得分：${orderScore}`;
-                feedback.className = "mt-6 p-4 rounded-2xl font-bold text-center text-lg bg-emerald-100 text-emerald-900 border-2 border-emerald-300";
-                feedback.innerText = `⭕ 排對了！「${q.target.join('')}」`;
-                document.getElementById('order-next-btn').classList.remove('hidden');
-                window.speakText(`排對了！${q.target.join('')}`);
-            } else {
-                orderTriedWrong = true;
-                feedback.className = "mt-6 p-4 rounded-2xl font-bold text-center text-lg bg-rose-100 text-rose-900 border-2 border-rose-300";
-                feedback.innerText = "❌ 紅色的卡片放錯位置了，點一下拿回來，對照例句再排排看！";
-                window.speakText('有卡片放錯位置了，再排排看！');
-                window.renderOrderSlots(wrongIdx);
-            }
-        };
-
-        window.nextOrderQuestion = function() {
-            currentOrderIdx++;
-            window.renderOrderQuestion();
-        };
+        createOrderGame({ key: 'order', items: () => lessonsData.phrases.order });
+        createOrderGame({ key: 'order2', items: () => lessonsData.phrases2.order });
 
         // --- 照樣仿寫／句型造句（共用） ---
         // 框架格式：字串是固定的字，物件是空格（len 限定字數、double 為疊字、mirror 表示和第幾個空格一樣）
@@ -2593,7 +2806,7 @@
         };
 
         createImitateGame({
-            key: 'imitate', frameTitle: '我的仿寫', portfolioTitle: '我的仿寫作品集',
+            key: 'imitate', frameTitle: '我的仿寫', portfolioTitle: '短語練習1：我的仿寫作品集',
             intro: '照著例句的樣子，在空格裡填上自己的語詞！可以點下面的語詞卡，也可以自己打字。',
             frames: () => lessonsData.phrases.imitate,
             exampleText: n => lessonsData.phrases.order[n].phrases[0].join(''),
@@ -2603,7 +2816,7 @@
         });
 
         createImitateGame({
-            key: 'swrite', frameTitle: '我的造句', portfolioTitle: '我的句型造句作品集',
+            key: 'swrite', frameTitle: '我的造句', portfolioTitle: '句型練習1：我的句型造句作品集',
             intro: '用上面的句型造一個句子！可以點下面的句子卡，也可以自己打字。',
             frames: () => lessonsData.sentences.write,
             exampleText: n => lessonsData.sentences.find[n].same[0],
@@ -2617,6 +2830,33 @@
             },
             references: n => lessonsData.sentences.find[n].same.slice(1),
             workLabel: n => `句型：${lessonsData.sentences.find[n].pattern}`
+        });
+
+        createImitateGame({
+            key: 'imitate2', frameTitle: '我的仿寫', portfolioTitle: '短語練習2：我的仿寫作品集',
+            intro: '照著例句的樣子，在空格裡填上自己的語詞！可以點下面的語詞卡，也可以自己打字。',
+            frames: () => lessonsData.phrases2.imitate,
+            exampleText: n => lessonsData.phrases2.order[n].phrases[0].join(''),
+            renderModel: (n, box) => renderChunkModel(box, lessonsData.phrases2.order[n].phrases[0], lessonsData.phrases2.order[n].roles),
+            references: n => lessonsData.phrases2.order[n].phrases.slice(1).map(ph => ph.join('')),
+            workLabel: n => `例句：${lessonsData.phrases2.order[n].phrases[0].join('')}`
+        });
+
+        createImitateGame({
+            key: 'swrite2', frameTitle: '我的造句', portfolioTitle: '句型練習2：我的句型造句作品集',
+            intro: '用上面的句型造一個句子！可以點下面的句子卡，也可以自己打字。',
+            frames: () => lessonsData.sentences2.write,
+            exampleText: n => lessonsData.sentences2.find[n].same[0],
+            renderModel: (n, box) => {
+                const f = lessonsData.sentences2.find[n];
+                box.innerHTML = `
+                    <div class="w-full">
+                        <p class="mb-2"><span class="text-sm font-black text-teal-800">句型：</span><span class="text-2xl font-black text-indigo-800">${escapeHtml(f.pattern)}</span></p>
+                        <p class="text-xl md:text-2xl font-black text-gray-800 leading-relaxed">${markWords(f.same[0], f.words, MARK_SAME)}</p>
+                    </div>`;
+            },
+            references: n => lessonsData.sentences2.find[n].same.slice(1),
+            workLabel: n => `句型：${lessonsData.sentences2.find[n].pattern}`
         });
 
         // --- 故事拼圖模組 ---
